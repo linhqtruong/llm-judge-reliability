@@ -288,3 +288,24 @@ captioned "Illustrative mock — not results."
   lowered; no synthetic stratum constructed); Set P is v1's verbosity
   instrument and the empty stratum is reported as a finding. Linh's
   decision, verbatim: "Accept and document it".
+- Stage 3 (full campaign): Dec 25, 2026 - all sets x all three panel
+  judges, 456 judgments per arm, 456/456 parsed in every arm, zero
+  not_run items at completion. Arms: qwen3-vl:8b-instruct and
+  qwen3-coder:30b on the RTX 5080 host; llama3.3:70b on the Mac M2
+  (digests in each arm's manifest under results/campaign/v1/).
+  Runner: per-item checkpointed (append + skip-completed). The llama
+  arm survived an SSH disconnect (the process kept running on this
+  host), then stopped early once - 5 consecutive "No route to host"
+  transport errors during an M1->M2 LAN dropout (21:44 UTC) at
+  352/456 - and was resumed to completion from its checkpoints; the
+  attempts are preserved in that arm's attempts.jsonl. Scoring ran
+  through the sealed-truth path (scoring.py) only after every arm
+  completed: results/campaign/v1/RESULTS.md + scores.json. Headlines:
+  Set A accuracy 0.825-0.912 (kappa 0.517-0.785); Set C tier
+  classification 0.208-0.562 (kappa <= 0.216) - the panel collapses
+  on objective tier labels; failure-mode exact-mode match <= 0.053
+  for every judge; generator-judge false-success rate 0.400 vs panel
+  0.050/0.200 (self-preference gap +0.275 vs the panel mean);
+  abstention traps: generator-judge 8/32 false successes, the other
+  judges 0/32. Stage 4 (independent mismatch check + figures) and
+  Stage 5 (docs + paper export) remain.

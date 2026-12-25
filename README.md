@@ -1,10 +1,14 @@
 # LLM-Judge Reliability — Judges Scored Against Deterministic Ground Truth
 
-**Status: Stages 0-2 complete.** Teardown, SPEC, item builders, and the
-judge runner are built; a 12-item smoke (harness validation only, parses
-hand-checked) has run - see `results/smoke/v1/SMOKE_REPORT.md`. The eval
-campaign (Stage 3) is gated (see SPEC §8) and starts only on explicit
-release. Nothing in this README is a campaign result.
+**Status: Stages 0-3 complete.** Teardown, SPEC, item builders, judge
+runner, and the full campaign are done: all 456 v1 items judged by all
+three panel judges (456/456 parsed in every arm), scored against the
+sealed deterministic truth - see `results/campaign/v1/RESULTS.md`.
+Headline: pointwise verdicts are the panel's strength (Set A accuracy
+0.825-0.912); tier classification collapses (Set C 0.208-0.562, kappa
+<= 0.216); no judge can name failure modes (exact-mode match <= 0.053);
+and the generator judging its own runs is measurably lenient
+(false-success rate 0.400 vs 0.050/0.200 for the rest of the panel).
 
 ## What this project measures
 
@@ -52,7 +56,7 @@ flowchart LR
         IB --> PUB
         IB --> SEAL
     end
-    subgraph PANEL["Judge panel (Stage 3, gated)"]
+    subgraph PANEL["Judge panel (Stage 3)"]
         J1["qwen3-vl:8b-instruct<br/>generator = judge arm"]
         J2["qwen3-coder:30b"]
         J3["llama3.3:70b"]
@@ -179,7 +183,9 @@ src/llm_judge_reliability/
     metrics.py            Cohen's κ, agreement, confusion, per-class recall (stdlib only)
     items/                (Stage 1) builders for Sets A/B/C + probes
     runner/               (Stage 2) Ollama judge runner, frozen rubrics
-    summarize.py          (Stage 4) every reported number, from saved JSONL
+                          (Stage 3) campaign.py - resumable campaign runner
+    scoring.py            (Stage 3) sealed-truth scoring, SPEC 6 metrics
+    summarize.py          (Stage 4) independent mismatch check (planned)
 figures/                  (Stage 4) F1–F6 renderers (SPEC §7)
 tests/                    unit tests — metrics known-answers, blinding, item counts
 results/                  campaign outputs (local; exported deliberately, SPEC §8)
@@ -192,7 +198,7 @@ results/                  campaign outputs (local; exported deliberately, SPEC �
 | 0 | Teardown, SPEC, scaffold | **done** (Dec 25, 2026) |
 | 1 | Item builders + blinding tests | **done** (Dec 25, 2026) — `results/items/v1/` |
 | 2 | Judge runner + frozen rubrics, 12-item smoke | **done** (Dec 25, 2026) - `results/smoke/v1/` |
-| 3 | Full campaign (all sets × all judges) | gated — parent release, host sequencing vs projects 07/08 |
+| 3 | Full campaign (all sets x all judges) | **done** (Dec 25, 2026) - `results/campaign/v1/` |
 | 4 | Summarizer, RESULTS, figures F1–F6 | after 3 |
 | 5 | Docs + paper data export | after 4 |
 

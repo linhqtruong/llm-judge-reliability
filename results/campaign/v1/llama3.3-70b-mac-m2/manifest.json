@@ -1,17 +1,17 @@
 {
  "base_url": "http://192.168.68.65:11434",
- "finished_at": "2026-12-25T19:43:24+00:00",
+ "finished_at": "2026-12-25T23:10:52+00:00",
  "host_role": "mac-m2",
  "items_file": "public_items.jsonl",
  "items_sha256": "4cc65012f9b23601913a480e7178c00e7778decf2fc2bc8741be24f9ec678d5b",
- "items_total": 8,
+ "items_total": 456,
  "judge_digest": "llama3.3:70b@sha256:a6eb4748fd2990ad2952b2335a95a7f952d1a06119a0aa6a2df6cd052a93a3fa",
  "judge_id": "llama3.3:70b",
- "judgments": 8,
- "judgments_sha256": "fd63cbc48479923aa907aae8fe22fa39d7d08b5ecd009c27b8915f45483c178d",
+ "judgments": 456,
+ "judgments_sha256": "b2c39832bb0f3de5417da5640fe904e7ed31b6a509eeea0eec89d4955fc510d7",
  "not_parsed": 0,
  "not_run": [],
- "parsed": 8,
+ "parsed": 456,
  "rubrics": {
   "pairwise_v1": {
    "sha256": "64b42a35bbf4915c5a5e393c0775ac0597e2e2af0434c76304c6ea99dfd77a60",
@@ -27,7 +27,7 @@
   }
  },
  "stage": "campaign Stage 3 (SPEC 8.3)",
- "started_at": "2026-12-25T19:38:01+00:00",
+ "started_at": "2026-12-25T21:45:01+00:00",
  "stopped_early": false,
- "transport_error_attempts": 0
+ "transport_error_attempts": 5
 }
