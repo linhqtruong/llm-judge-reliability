@@ -1,0 +1,22 @@
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.DS_Store
+dist/
+build/
+
+# Campaign outputs are produced per run and exported deliberately (SPEC section 8);
+# raw local run directories stay out of git until a Stage 4 export reviews them.
+results/local/
+
+# Secrets: config comes from the environment; only .env.example is committed.
+.env
+.env.*
+!.env.example
+*.key
+*secret*
+credentials*
