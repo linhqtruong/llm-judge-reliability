@@ -12,7 +12,7 @@ license = { text = "MIT" }
 dependencies = []
 
 [project.optional-dependencies]
-dev = ["pytest>=8", "ruff>=0.8", "mypy>=1.13"]
+dev = ["pytest>=8", "ruff>=0.8", "mypy>=1.13", "matplotlib>=3.8"]
 
 [tool.setuptools.packages.find]
 where = ["src"]
@@ -36,6 +36,7 @@ ignore = ["D203", "D212", "D401"]
 [tool.ruff.lint.per-file-ignores]
 "tests/**" = ["D"]
 "conftest.py" = ["D"]
+"figures/**" = ["D", "E501"]
 
 [tool.ruff.lint.pydocstyle]
 convention = "google"

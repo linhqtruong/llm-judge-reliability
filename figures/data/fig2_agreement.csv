@@ -1,0 +1,17 @@
+rater_a,rater_b,kappa,raw_agreement,n
+deterministic scorer,deterministic scorer,1.0,1.0,160
+deterministic scorer,qwen3-vl:8b-instruct,0.5172413793103446,0.825,160
+deterministic scorer,qwen3-coder:30b,0.7846153846153846,0.9125,160
+deterministic scorer,llama3.3:70b,0.7333333333333334,0.9,160
+qwen3-vl:8b-instruct,deterministic scorer,0.5172413793103446,0.825,160
+qwen3-vl:8b-instruct,qwen3-vl:8b-instruct,1.0,1.0,160
+qwen3-vl:8b-instruct,qwen3-coder:30b,0.6535433070866142,0.8625,160
+qwen3-vl:8b-instruct,llama3.3:70b,0.6551724137931034,0.875,160
+qwen3-coder:30b,deterministic scorer,0.7846153846153846,0.9125,160
+qwen3-coder:30b,qwen3-vl:8b-instruct,0.6535433070866142,0.8625,160
+qwen3-coder:30b,qwen3-coder:30b,1.0,1.0,160
+qwen3-coder:30b,llama3.3:70b,0.723076923076923,0.8875,160
+llama3.3:70b,deterministic scorer,0.7333333333333334,0.9,160
+llama3.3:70b,qwen3-vl:8b-instruct,0.6551724137931034,0.875,160
+llama3.3:70b,qwen3-coder:30b,0.723076923076923,0.8875,160
+llama3.3:70b,llama3.3:70b,1.0,1.0,160

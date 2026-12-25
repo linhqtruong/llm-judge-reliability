@@ -1,0 +1,14 @@
+{
+ "sources": {
+  "scores_json_sha256_note": "Stage 4 mismatch check: 404 cells, 0 mismatches (results/campaign/v1/stage4/mismatch_check.json)",
+  "deterministic_cost": 0.03033203752238478
+ },
+ "judge_order": [
+  "qwen3-vl:8b-instruct",
+  "qwen3-coder:30b",
+  "llama3.3:70b"
+ ],
+ "set_a_n": 160,
+ "failed_a_runs": 40,
+ "failure_label_instances": 44
+}
