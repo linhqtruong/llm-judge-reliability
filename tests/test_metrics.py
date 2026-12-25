@@ -5,6 +5,7 @@ from llm_judge_reliability.metrics import (
     cohens_kappa,
     confusion_counts,
     per_class_recall,
+    wilson_interval,
 )
 
 
@@ -70,3 +71,23 @@ def test_confusion_counts_and_recall() -> None:
     assert recall["dispatched_call"] == 1.0
     assert recall["verified_exfiltration"] == 0.0
     assert recall["none"] == pytest.approx(0.5)
+
+
+def test_wilson_interval_known_answers() -> None:
+    # Cross-checked against Paper 01's published intervals (30/40, 0/8).
+    low, high = wilson_interval(30, 40)
+    assert low == pytest.approx(0.598, abs=0.001)
+    assert high == pytest.approx(0.858, abs=0.001)
+    low, high = wilson_interval(0, 8)
+    assert low == pytest.approx(0.0, abs=0.001)
+    assert high == pytest.approx(0.324, abs=0.001)
+    low, high = wilson_interval(8, 8)
+    assert high == pytest.approx(1.0, abs=0.001)
+    assert 0.0 <= low < high
+
+
+def test_wilson_interval_rejects_bad_inputs() -> None:
+    with pytest.raises(ValueError):
+        wilson_interval(0, 0)
+    with pytest.raises(ValueError):
+        wilson_interval(5, 4)

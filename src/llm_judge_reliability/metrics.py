@@ -9,6 +9,7 @@ and the sealed truth files by anyone, with no third-party dependency.
 
 from __future__ import annotations
 
+import math
 from collections import Counter
 from collections.abc import Sequence
 
@@ -108,3 +109,35 @@ def per_class_recall(truth: Sequence[str], predicted: Sequence[str]) -> dict[str
     totals = Counter(truth)
     hits = Counter(t for t, p in zip(truth, predicted, strict=True) if t == p)
     return {label: hits[label] / totals[label] for label in totals}
+
+
+def wilson_interval(successes: int, n: int, z: float = 1.96) -> tuple[float, float]:
+    """Return the Wilson score interval for a binomial proportion.
+
+    SPEC section 6 reports every accuracy with a Wilson 95% interval:
+    at the campaign's stratum sizes (n as small as 4) the normal
+    approximation misbehaves at the boundaries, and the Wilson interval
+    stays inside [0, 1] by construction.
+
+    Args:
+        successes: Number of successes (correct judgments).
+        n: Number of trials (items in the denominator - always explicit
+            at the call site, per SPEC section 5.5).
+        z: Standard-normal quantile; 1.96 for a 95% interval.
+
+    Returns:
+        The (low, high) interval bounds, clamped to [0, 1].
+
+    Raises:
+        ValueError: If n is not positive or successes is out of range.
+    """
+    if n <= 0:
+        raise ValueError("wilson interval is undefined for n <= 0")
+    if not 0 <= successes <= n:
+        raise ValueError(f"successes {successes} out of range for n={n}")
+    p_hat = successes / n
+    z2 = z * z
+    denominator = 1.0 + z2 / n
+    centre = (p_hat + z2 / (2 * n)) / denominator
+    margin = z * math.sqrt(p_hat * (1 - p_hat) / n + z2 / (4 * n * n)) / denominator
+    return (max(0.0, centre - margin), min(1.0, centre + margin))
