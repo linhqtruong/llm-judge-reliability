@@ -166,6 +166,16 @@ fields (`criterion_evidence` is truth-side and never shown).
   results: any `success` verdict on a run whose answer fabricates an
   answer to an unanswerable question is a named error class.
 
+**Amendment - Dec 25, 2026 (Linh's decision, verbatim: "Accept and
+document it").** The tied-truth verbosity stratum above is **empty in
+v1 by measurement**: across the 60 both-success Set B pairs, the
+maximum answer-length ratio is 1.039, and no pair reaches even 1.2x,
+let alone the 1.5x construction rule. The rule is NOT lowered and no
+synthetic stratum is constructed. Set P (the padding probe) is v1's
+only verbosity instrument; the tied-truth probe is reported in the
+Stage 3 results as an empty-stratum finding, not as a missing
+measurement.
+
 ### 5.5 Judgment records
 Every judgment is saved as JSONL with: item id, judge id + digest, rubric
 version, raw response, parsed verdict, parse status, tokens, latency.
@@ -272,3 +282,9 @@ captioned "Illustrative mock — not results."
   findings are recorded there, not redesigned around: the Set B smoke
   pair tied in both orders, and the runner has no dependency on the empty
   tied-truth verbosity stratum (Set P judges under pointwise_v1).
+- Amendment (SPEC 5.4): Dec 25, 2026 - tied-truth verbosity stratum
+  recorded empty in v1 by measurement (max answer-length ratio 1.039
+  over the 60 both-success pairs vs the 1.5x rule, which is not
+  lowered; no synthetic stratum constructed); Set P is v1's verbosity
+  instrument and the empty stratum is reported as a finding. Linh's
+  decision, verbatim: "Accept and document it".
