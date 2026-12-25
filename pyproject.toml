@@ -44,3 +44,7 @@ convention = "google"
 python_version = "3.12"
 strict = true
 warn_unused_configs = true
+
+[[tool.mypy.overrides]]
+module = "multiagent_platform.*"
+ignore_missing_imports = true

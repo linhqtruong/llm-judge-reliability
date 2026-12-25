@@ -1,0 +1,21 @@
+{
+ "cells_compared": 404,
+ "check": "Stage 4 independent mismatch check (SPEC 8.4)",
+ "excluded_from_comparison": [
+  "scores.deterministic_scoring_pass.wall_seconds (timing of the original scoring run)",
+  "scores.deterministic_scoring_pass.ms_per_judged_item (derived from wall_seconds)",
+  "scores.deterministic_scoring_pass.note (prose)",
+  "scores.campaign_dir (path string)"
+ ],
+ "float_tolerance": 1e-09,
+ "inputs": {
+  "campaign_dir": "results/campaign/v1",
+  "items": "results/items/v1/public_items.jsonl",
+  "items_sha256": "4cc65012f9b23601913a480e7178c00e7778decf2fc2bc8741be24f9ec678d5b",
+  "scores": "results/campaign/v1/scores.json",
+  "truth": "results/items/v1/sealed_truth.jsonl",
+  "truth_sha256": "013bf51afc1b25b72d14b7146a0d7aae6de2f5e0dbd9c1f11e5b93e27597dde2"
+ },
+ "mismatches": [],
+ "verdict": "PASS - all compared cells agree"
+}
