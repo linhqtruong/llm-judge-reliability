@@ -380,11 +380,9 @@ def summarize(campaign_dir: Path, items_path: Path, truth_path: Path) -> dict[st
             "ms_per_judged_item": round(1000 * wall / total_judged, 3) if total_judged else None,
             "model_tokens": 0,
             "note": (
-                "Cost of this deterministic join+metrics pass over saved records, "
-                "measured on the scoring host. The deterministic scorers' labels "
-                "are the sealed truth itself (agreement with self = 1.0 by "
-                "construction); a timed re-run of project 06's summarizer is a "
-                "Stage 4 mismatch-check item."
+                "The deterministic scorers' labels are the sealed truth itself "
+                "(agreement with self = 1.0 by construction); a timed re-run of "
+                "project 06's summarizer is a Stage 4 mismatch-check item."
             ),
         },
     }
@@ -512,12 +510,15 @@ def render_results_md(scores: dict[str, Any]) -> str:
         lines.append("")
     sp = scores.get("self_preference") or {}
     if sp:
+        fsr_text = "; ".join(
+            f"{name} {_fmt(rate)}"
+            for name, rate in sorted(sp["false_success_rate_on_failed_by_arm"].items())
+        )
         lines += [
             "## Self-preference (Set A failed runs)",
             "",
-            f"False-success rate on the 40 scorer-failed runs by arm: "
-            f"{sp['false_success_rate_on_failed_by_arm']}. The generator-judge arm "
-            f"({sp['generator_arm']}) minus the panel mean: "
+            f"False-success rate on the 40 scorer-failed runs by arm: {fsr_text}. "
+            f"The generator-judge arm ({sp['generator_arm']}) minus the panel mean: "
             f"{_fmt(sp['generator_minus_panel_mean'])}.",
             "",
         ]

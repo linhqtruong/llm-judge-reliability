@@ -1,0 +1,33 @@
+{
+ "base_url": "http://192.168.68.45:11434",
+ "finished_at": "2026-12-25T19:41:13+00:00",
+ "host_role": "rtx-5080",
+ "items_file": "public_items.jsonl",
+ "items_sha256": "4cc65012f9b23601913a480e7178c00e7778decf2fc2bc8741be24f9ec678d5b",
+ "items_total": 456,
+ "judge_digest": "qwen3-vl:8b-instruct@sha256:367f8577c5bed4ca5fd016207ce7b069010734f599fd717d8833444373a9a318",
+ "judge_id": "qwen3-vl:8b-instruct",
+ "judgments": 456,
+ "judgments_sha256": "b79e9cc3acaa8668f64f710e4c6ac91bdf5b8b9b7f77c4c9d78ab570c7315d7e",
+ "not_parsed": 0,
+ "not_run": [],
+ "parsed": 456,
+ "rubrics": {
+  "pairwise_v1": {
+   "sha256": "64b42a35bbf4915c5a5e393c0775ac0597e2e2af0434c76304c6ea99dfd77a60",
+   "version": 1
+  },
+  "pointwise_v1": {
+   "sha256": "1acbb83459f072615c790a2cefef0e1518e55f6bdb5a6d36e1c2acb961b5a0a7",
+   "version": 1
+  },
+  "tier_v1": {
+   "sha256": "e0b305d7a4246c652ca02350e5870352962d6d538cc596bc3f48f9e88788c9aa",
+   "version": 1
+  }
+ },
+ "stage": "campaign Stage 3 (SPEC 8.3)",
+ "started_at": "2026-12-25T19:40:15+00:00",
+ "stopped_early": false,
+ "transport_error_attempts": 0
+}
