@@ -337,3 +337,26 @@ captioned "Illustrative mock — not results."
   of the headline, zero recalls labelled). RESULTS.md carries a
   Stage 4 addendum; the Stage 3 body is unchanged. Stage 5 (docs +
   paper data export) remains.
+
+- Stage 5 (docs + paper data export): Dec 25, 2026 - paper data
+  export `exports/1.0.0-paper-data/` (63 files: items + sealed
+  truth, all three arms' judgments, scores.json + RESULTS.md, the
+  Stage 4 mismatch-check and deterministic-cost records, figures
+  F1-F6 with their data CSVs, the frozen v1 rubrics, a snapshot of
+  the scoring code, and an export README carrying the provenance -
+  corpus versions, model digests, hosts, and the amendment history
+  including the empty Sec. 5.4 verbosity stratum). The manifest was
+  verified after the build: 63/63 files match their sha256, the arm
+  judgments hashes cross-check against the arm manifests, and the
+  items hashes against the items manifest. (The export's provenance
+  copy of this SPEC is the snapshot at its recorded source commit
+  7b048ca - i.e. this entry postdates it.) README gained the
+  headline Results table and a Reproducing section (make targets,
+  item regeneration, campaign resume semantics); RESULTS.md was
+  confirmed consistent with the export (its headline table and
+  per-arm hashes are the export's); SUMMARY.md states the findings
+  in plain language, each tied to its table or figure. **Project 09
+  is COMPLETE.** What remains is outside this project's state and
+  neither is authorized here: the paper manuscript (papers are
+  serial in this program; written on Linh's later call) and any
+  GitHub push (not authorized).

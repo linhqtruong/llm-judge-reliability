@@ -1,6 +1,6 @@
 # LLM-Judge Reliability — Judges Scored Against Deterministic Ground Truth
 
-**Status: Stages 0-4 complete.** Teardown, SPEC, item builders, judge
+**Status: project COMPLETE — Stages 0–5 done (Dec 25, 2026).** Teardown, SPEC, item builders, judge
 runner, and the full campaign are done: all 456 v1 items judged by all
 three panel judges (456/456 parsed in every arm), scored against the
 sealed deterministic truth - see `results/campaign/v1/RESULTS.md`.
@@ -21,6 +21,41 @@ judges' ~660-675 tokens and 0.13-27.6 s per item. Figures F1-F6
 (SPEC section 7) are rendered by the scripts in `figures/` from
 the campaign data; see `results/campaign/v1/RESULTS.md` (Stage 4
 addendum) and `results/campaign/v1/stage4/`.
+
+Stage 5 closed the project: the paper data export
+(`exports/1.0.0-paper-data/` — 63 files, sha256-manifested and
+verified after build) bundles the items and sealed truth, all three
+arms' judgments, the scores, both Stage 4 verification records,
+figures F1–F6 with their data, the frozen rubrics, and a snapshot of
+the scoring code. `SUMMARY.md` states the findings in plain language,
+each tied to its table or figure. The paper itself is not part of
+this repository's state: papers in this program are written serially,
+on the author's later call, and no GitHub push is authorized.
+
+
+## Results
+
+Full record: `results/campaign/v1/RESULTS.md`. Headline table —
+accuracy divides by every item in the set; κ is over parsed verdicts:
+
+| Arm | A acc [95% CI] | A kappa | B acc | B flip rate | C acc | C kappa | P acc | P credit-flip | tok/item | s/item |
+|---|---|---|---|---|---|---|---|---|---|---|
+| llama3.3:70b (mac-m2) | 0.900 [0.844, 0.938] | 0.733 | 0.950 | 0.050 | 0.479 | 0.155 | 0.800 | 0.000 | 658 | 27.60 |
+| qwen3-coder:30b (rtx-5080) | 0.912 [0.858, 0.947] | 0.785 | 0.975 | 0.025 | 0.208 | 0.099 | 0.900 | 0.053 | 675 | 0.42 |
+| qwen3-vl:8b-instruct (rtx-5080) | 0.825 [0.759, 0.876] | 0.517 | 1.000 | 0.000 | 0.562 | 0.216 | 0.800 | 0.000 | 674 | 0.13 |
+
+Reading notes: Set B truth is a tie for all 80 pairs, so B accuracy is
+tie-calling accuracy; Set C includes tiers with n=4, so per-class
+recalls carry wide intervals; the tied-truth verbosity stratum is
+empty in v1 by measurement (SPEC §5.4 amendment), leaving Set P as
+the verbosity instrument. Beyond the table: the generator-judge's
+false-success rate on failed runs is 0.400 against the panel's
+0.050/0.200 (self-preference gap +0.275), it alone fell for the
+abstention traps (8/32 false successes; the other judges 0/32), and
+no judge can name failure modes (exact-mode match ≤ 0.053). The
+deterministic reference costs a measured 0.030 ms per item and
+0 tokens. Figures F1–F6 are in `figures/`; `SUMMARY.md` is the
+plain-language version of all of this.
 
 ## What this project measures
 
@@ -203,7 +238,76 @@ src/llm_judge_reliability/
 figures/                  (Stage 4) F1–F6 renderers + data CSVs (SPEC §7)
 tests/                    unit tests — metrics known-answers, blinding, item counts
 results/                  campaign outputs (local; exported deliberately, SPEC §8)
+exports/1.0.0-paper-data/ (Stage 5) paper data bundle — items + sealed truth,
+                          judgments, scores, Stage 4 records, figures,
+                          rubrics, code snapshot; manifest-verified
+SUMMARY.md                the findings in plain language (Stage 5)
 ```
+
+
+## Reproducing
+
+```bash
+make setup          # python3.12 venv + pip install -e ".[dev]"
+make test           # 51 tests: metrics known-answers, blinding/leak scan,
+                    # item counts, mismatch-check tamper detection
+make lint typecheck
+```
+
+**Items (the corpus).** A pure function of the saved project-06/07
+assets:
+
+```bash
+.venv/bin/python -m llm_judge_reliability.items.build --out results/items/v1
+# --assets-root overrides the SynologyDrive PROJECT root derived
+# from the repo location
+```
+
+The builder verifies project 07's export-manifest sha256s before
+reading any run, records every asset hash in the item manifest, and
+runs the blinding leak scan over the finished public items — a leak
+stops the build and nothing is written. A rebuild reproduces
+`public_items.jsonl` and `sealed_truth.jsonl` byte-for-byte (sha256
+in `results/items/v1/manifest.json`).
+
+**Campaign (one arm shown).** Host endpoints come from the
+environment (`JUDGE_OLLAMA_MAC_M2`, `JUDGE_OLLAMA_RTX_5080`); the
+model must be present on its assigned host — a missing model records
+the arm `not_run` with the `/api/tags` listing as evidence, never a
+substitution:
+
+```bash
+JUDGE_OLLAMA_RTX_5080=http://<rtx-host>:11434 \
+.venv/bin/python -m llm_judge_reliability.runner.campaign \
+  --items results/items/v1/public_items.jsonl \
+  --out results/campaign/v1/qwen3-vl-8b-rtx5080 \
+  --host-role rtx-5080 --model qwen3-vl:8b-instruct
+```
+
+Resume semantics: every judgment is appended to `judgments.jsonl`
+and flushed the moment it completes, and a restarted run skips items
+that already have a record — an interrupted arm resumes where it
+stopped (the llama arm did exactly this in the real campaign, after
+an SSH disconnect and a LAN dropout). A `not_parsed` reply is a
+completed judgment: counted, never re-prompted. Only a transport
+failure leaves an item unjudged; those attempts are logged to
+`attempts.jsonl`, the runner aborts after 5 consecutive transport
+errors, and the arm manifest accounts for every unjudged item as
+`not_run` with its reason. The runner reads public items only;
+scoring joins the sealed truth afterwards, and only once an arm's
+runs are complete:
+
+```bash
+.venv/bin/python -m llm_judge_reliability.scoring \
+  --items results/items/v1/public_items.jsonl \
+  --truth results/items/v1/sealed_truth.jsonl \
+  --campaign-dir results/campaign/v1   # writes scores.json + RESULTS.md
+make stage4   # independent mismatch check + deterministic-cost re-run
+make figures  # rebuild figures/data CSVs and re-render F1-F6
+```
+
+**Export.** Verify the Stage 5 bundle against its manifest with the
+snippet in `exports/1.0.0-paper-data/README.md` (63 files).
 
 ## Roadmap
 
@@ -214,7 +318,7 @@ results/                  campaign outputs (local; exported deliberately, SPEC �
 | 2 | Judge runner + frozen rubrics, 12-item smoke | **done** (Dec 25, 2026) - `results/smoke/v1/` |
 | 3 | Full campaign (all sets x all judges) | **done** (Dec 25, 2026) - `results/campaign/v1/` |
 | 4 | Summarizer, RESULTS, figures F1–F6 | **done** (Dec 25, 2026) - mismatch check PASS (404 cells); figures in `figures/` |
-| 5 | Docs + paper data export | after 4 |
+| 5 | Docs + paper data export | **done** (Dec 25, 2026) — `exports/1.0.0-paper-data/` + `SUMMARY.md` |
 
 ## Integrity rules (summary; SPEC §9 is normative)
 
