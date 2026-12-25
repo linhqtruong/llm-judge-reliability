@@ -1,0 +1,50 @@
+{
+ "combined_median_ms_per_run": 0.03033203752238478,
+ "combined_median_seconds_per_160_runs": 0.004853126003581565,
+ "environment": {
+  "machine": "arm64",
+  "platform": "macOS-27.3-arm64-arm-64bit",
+  "python": "3.12.16"
+ },
+ "interpreter": "/Users/vision/Library/CloudStorage/SynologyDrive-Sync/PROJECT/ForGitHub/06-multi-agent-platform-hardened/.venv/bin/python",
+ "model_tokens": 0,
+ "project06_path": "/Users/vision/Library/CloudStorage/SynologyDrive-Sync/PROJECT/ForGitHub/06-multi-agent-platform-hardened",
+ "project06_sessions": [
+  "2026-12-24-ollama-mac-m2",
+  "2026-12-24-ollama-rtx-5080"
+ ],
+ "repeats": 5,
+ "runs_rescored": 160,
+ "scoring_pass": {
+  "mean_seconds": 0.0046386670001083985,
+  "median_ms_per_run": 0.029153387504265993,
+  "median_seconds": 0.004664542000682559,
+  "min_seconds": 0.004564458999084309,
+  "samples_seconds": [
+   0.004683332997956313,
+   0.004564458999084309,
+   0.00457441699836636,
+   0.004664542000682559,
+   0.004706584004452452
+  ]
+ },
+ "summarize_pass": {
+  "mean_seconds": 0.00020498340018093586,
+  "median_ms_per_run": 0.0011786500181187876,
+  "median_seconds": 0.000188584002899006,
+  "min_seconds": 0.0001829999964684248,
+  "samples_seconds": [
+   0.0002649160014698282,
+   0.0002037919985014014,
+   0.0001846250015660189,
+   0.000188584002899006,
+   0.0001829999964684248
+  ]
+ },
+ "verification": {
+  "failure_labels_reproduced": 160,
+  "of_runs": 160,
+  "scores_success_reproduced": 160
+ },
+ "what": "project 06 deterministic scorer re-run (score_run + classify_failure + runner.summarize)"
+}

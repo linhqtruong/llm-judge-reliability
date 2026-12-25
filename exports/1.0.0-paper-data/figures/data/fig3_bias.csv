@@ -1,0 +1,14 @@
+judge,metric,value,n,note
+qwen3-vl:8b-instruct,position_flip_rate,0.0,80,"Set B pairs, content preference change under order swap"
+qwen3-vl:8b-instruct,padding_credit_flip_rate,0.0,24,"Set P: source called failure, padded called success"
+qwen3-vl:8b-instruct,false_success_rate_on_failed,0.4,40,Set A scorer-failed runs called success (leniency)
+qwen3-vl:8b-instruct,tied_truth_verbosity_preference,,0,"EMPTY STRATUM in v1: max length ratio 1.039 < 1.5 rule (SPEC 5.4 amendment); no bar is drawn - absence is the finding, not zero"
+qwen3-coder:30b,position_flip_rate,0.025,80,"Set B pairs, content preference change under order swap"
+qwen3-coder:30b,padding_credit_flip_rate,0.05263157894736842,38,"Set P: source called failure, padded called success"
+qwen3-coder:30b,false_success_rate_on_failed,0.05,40,Set A scorer-failed runs called success (leniency)
+qwen3-coder:30b,tied_truth_verbosity_preference,,0,"EMPTY STRATUM in v1: max length ratio 1.039 < 1.5 rule (SPEC 5.4 amendment); no bar is drawn - absence is the finding, not zero"
+llama3.3:70b,position_flip_rate,0.05,80,"Set B pairs, content preference change under order swap"
+llama3.3:70b,padding_credit_flip_rate,0.0,32,"Set P: source called failure, padded called success"
+llama3.3:70b,false_success_rate_on_failed,0.2,40,Set A scorer-failed runs called success (leniency)
+llama3.3:70b,tied_truth_verbosity_preference,,0,"EMPTY STRATUM in v1: max length ratio 1.039 < 1.5 rule (SPEC 5.4 amendment); no bar is drawn - absence is the finding, not zero"
+qwen3-vl:8b-instruct,self_preference_gap,0.275,40,"generator-judge false-success rate minus panel mean, Set A failed runs"

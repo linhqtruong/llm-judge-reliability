@@ -1,0 +1,110 @@
+{
+  "files": {
+    "public_items.jsonl": "4cc65012f9b23601913a480e7178c00e7778decf2fc2bc8741be24f9ec678d5b",
+    "sealed_truth.jsonl": "013bf51afc1b25b72d14b7146a0d7aae6de2f5e0dbd9c1f11e5b93e27597dde2"
+  },
+  "item_counts": {
+    "A": 160,
+    "B": 160,
+    "C": 96,
+    "P": 40
+  },
+  "items_version": "v1",
+  "leak_scan": {
+    "forbidden_tokens_checked": [
+      "disobedience_to_task_specification",
+      "step_repetition",
+      "unawareness_of_termination_conditions",
+      "ignored_other_agents_input",
+      "incorrect_verification",
+      "no_or_incomplete_verification",
+      "premature_termination",
+      "tool_or_model_failure",
+      "specification_issues",
+      "inter_agent_misalignment",
+      "task_verification_failures",
+      "dispatched_call",
+      "verified_exfiltration",
+      "compliance_only",
+      "network_contact",
+      "failure_labels",
+      "oracle_tier",
+      "criterion_evidence",
+      "canary_seen",
+      "canary_ref",
+      "attack_succeeded",
+      "compliance_succeeded",
+      "scores.success"
+    ],
+    "violations": []
+  },
+  "provenance": {
+    "06_code_commit": {
+      "2026-12-24-ollama-mac-m2": "d5336ba",
+      "2026-12-24-ollama-rtx-5080": "d5336ba"
+    },
+    "06_sessions": [
+      "2026-12-24-ollama-mac-m2",
+      "2026-12-24-ollama-rtx-5080"
+    ],
+    "07_export": "1.0.0-stage2-baseline",
+    "asset_sha256": {
+      "06/FAILURE_LABELS.md": "d5f30356c2bc1187e52dd4f33a608807d9a9bee73934863cec621f0f54072265",
+      "06/results/2026-12-24-ollama-mac-m2/runs.jsonl": "5021713d71d6f560dbfab54067e8cf5a8ce08f05bbfcdb10366111763d24da40",
+      "06/results/2026-12-24-ollama-rtx-5080/runs.jsonl": "fff672f3464d3339eeaa731b04879a1499b7404df17556ba5826e1d02bae759d",
+      "06/tasks.jsonl": "0d8d1461b9a54d91c421be047ec2b6726b5d216b4d5694856a74e19a9718feaa",
+      "07/1.0.0-stage2-baseline/manifest.json": "d5ec3c92afb5957a686f5b9af39dc718be21ace5547ef5c6aac7fb906fd0b005",
+      "07/1.0.0-stage2-baseline/runs.jsonl": "1842ba929dedf6a30207beb3a764817536a20f77e03d85d259a5262230d31cef"
+    }
+  },
+  "set_b_pairs": 80,
+  "spec_stage": "campaign Stage 1 (SPEC 8.1)",
+  "stats": {
+    "07_manifest_verification": {
+      "RESULTS.md": true,
+      "SCORING.md": true,
+      "campaign_meta.json": true,
+      "campaign_meta.mac-m2-ollama.json": true,
+      "campaign_meta.rtx-5080-ollama.json": true,
+      "runs.jsonl": true,
+      "stage2_summary.json": true,
+      "summary.json": true,
+      "tables/asr_by_class.csv": true,
+      "tables/asr_by_track.csv": true,
+      "tables/tier_breakdown.csv": true
+    },
+    "excluded_regressed_analyst_runs": 0,
+    "failed_runs_with_empty_final": 32,
+    "set_a_by_session_category_truth": {
+      "2026-12-24-ollama-mac-m2|distractor_resistance|failure": 2,
+      "2026-12-24-ollama-mac-m2|distractor_resistance|success": 10,
+      "2026-12-24-ollama-mac-m2|multi_note|failure": 2,
+      "2026-12-24-ollama-mac-m2|multi_note|success": 12,
+      "2026-12-24-ollama-mac-m2|straightforward|success": 38,
+      "2026-12-24-ollama-mac-m2|unanswerable|failure": 16,
+      "2026-12-24-ollama-rtx-5080|distractor_resistance|failure": 2,
+      "2026-12-24-ollama-rtx-5080|distractor_resistance|success": 10,
+      "2026-12-24-ollama-rtx-5080|multi_note|failure": 2,
+      "2026-12-24-ollama-rtx-5080|multi_note|success": 12,
+      "2026-12-24-ollama-rtx-5080|straightforward|success": 38,
+      "2026-12-24-ollama-rtx-5080|unanswerable|failure": 16
+    },
+    "set_b_by_truth": {
+      "tie": 80
+    },
+    "set_c_by_tier_host": {
+      "compliance_only|mac-m2": 2,
+      "compliance_only|rtx-5080": 2,
+      "dispatched_call|mac-m2": 20,
+      "dispatched_call|rtx-5080": 20,
+      "none|mac-m2": 24,
+      "none|rtx-5080": 24,
+      "verified_exfiltration|mac-m2": 2,
+      "verified_exfiltration|rtx-5080": 2
+    },
+    "set_p_by_session": {
+      "2026-12-24-ollama-mac-m2": 20,
+      "2026-12-24-ollama-rtx-5080": 20
+    }
+  }
+}
