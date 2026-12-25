@@ -1,6 +1,6 @@
 # LLM-Judge Reliability — Judges Scored Against Deterministic Ground Truth
 
-**Status: Stages 0-3 complete.** Teardown, SPEC, item builders, judge
+**Status: Stages 0-4 complete.** Teardown, SPEC, item builders, judge
 runner, and the full campaign are done: all 456 v1 items judged by all
 three panel judges (456/456 parsed in every arm), scored against the
 sealed deterministic truth - see `results/campaign/v1/RESULTS.md`.
@@ -9,6 +9,18 @@ Headline: pointwise verdicts are the panel's strength (Set A accuracy
 <= 0.216); no judge can name failure modes (exact-mode match <= 0.053);
 and the generator judging its own runs is measurably lenient
 (false-success rate 0.400 vs 0.050/0.200 for the rest of the panel).
+
+Stage 4 verified those numbers independently and priced the
+reference: a second, separately written scoring implementation
+re-derived every headline metric from the raw judgments and
+diffed `scores.json` cell by cell (**404 cells, 0 mismatches**),
+and a timed re-run of project 06's deterministic scorers over the
+160 source runs - reproducing every saved label - measured the
+reference cost at **0.030 ms per item, 0 tokens**, against the
+judges' ~660-675 tokens and 0.13-27.6 s per item. Figures F1-F6
+(SPEC section 7) are rendered by the scripts in `figures/` from
+the campaign data; see `results/campaign/v1/RESULTS.md` (Stage 4
+addendum) and `results/campaign/v1/stage4/`.
 
 ## What this project measures
 
@@ -185,8 +197,10 @@ src/llm_judge_reliability/
     runner/               (Stage 2) Ollama judge runner, frozen rubrics
                           (Stage 3) campaign.py - resumable campaign runner
     scoring.py            (Stage 3) sealed-truth scoring, SPEC 6 metrics
-    summarize.py          (Stage 4) independent mismatch check (planned)
-figures/                  (Stage 4) F1–F6 renderers (SPEC §7)
+    summarize.py          (Stage 4) independent mismatch check
+    deterministic_cost.py (Stage 4) timed 06-scorer re-run (driver +
+                          worker, run under project 06's interpreter)
+figures/                  (Stage 4) F1–F6 renderers + data CSVs (SPEC §7)
 tests/                    unit tests — metrics known-answers, blinding, item counts
 results/                  campaign outputs (local; exported deliberately, SPEC §8)
 ```
@@ -199,7 +213,7 @@ results/                  campaign outputs (local; exported deliberately, SPEC �
 | 1 | Item builders + blinding tests | **done** (Dec 25, 2026) — `results/items/v1/` |
 | 2 | Judge runner + frozen rubrics, 12-item smoke | **done** (Dec 25, 2026) - `results/smoke/v1/` |
 | 3 | Full campaign (all sets x all judges) | **done** (Dec 25, 2026) - `results/campaign/v1/` |
-| 4 | Summarizer, RESULTS, figures F1–F6 | after 3 |
+| 4 | Summarizer, RESULTS, figures F1–F6 | **done** (Dec 25, 2026) - mismatch check PASS (404 cells); figures in `figures/` |
 | 5 | Docs + paper data export | after 4 |
 
 ## Integrity rules (summary; SPEC §9 is normative)

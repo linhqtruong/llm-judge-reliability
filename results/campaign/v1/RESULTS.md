@@ -72,3 +72,29 @@ False-success rate on the 40 scorer-failed runs by arm: llama3.3-70b-mac-m2 0.20
 ## Cost of the deterministic reference
 
 The scoring pass itself (deterministic join + metrics over saved records) took 0.018s for 1368 judgments (0.013 ms/item, 0 model tokens). The deterministic scorers' labels are the sealed truth itself (agreement with self = 1.0 by construction); a timed re-run of project 06's summarizer is a Stage 4 mismatch-check item.
+
+## Stage 4 addendum (Dec 25, 2026)
+
+Appended by Stage 4 (SPEC 8.4); the Stage 3 body above is unchanged.
+
+- **Independent mismatch check: PASS.** Every headline metric was
+  re-derived from the raw judgment JSONL plus the sealed truth by
+  `llm_judge_reliability.summarize`, a second implementation that
+  shares no code with the Stage 3 scoring path, and diffed against
+  `scores.json` cell by cell: **404 cells compared, 0 mismatches**
+  (float tolerance 1e-9). Full record:
+  `stage4/MISMATCH_CHECK.md` + `stage4/mismatch_check.json`.
+- **Deterministic scorer cost, measured.** Project 06's scorers
+  (`score_run` + `classify_failure` + the runner's `summarize`) were
+  re-run over the 160 source runs under project 06's own interpreter:
+  the re-run reproduces the saved `scores.success` and failure labels
+  on **160/160** runs, at a combined median of **0.030 ms per item,
+  0 model tokens** (5 repeats after a verification warm-up; Mac M1).
+  This replaces the Stage 3 note's placeholder: the cost comparison
+  above now rests on a measured number. Record:
+  `stage4/DETERMINISTIC_COST.md` + `stage4/deterministic_cost.json`.
+- **Figures F1-F6** are rendered by scripts in `figures/` from the
+  campaign data (CSVs in `figures/data/`): F1 accuracy by set, F2
+  kappa/raw-agreement matrices (Set A), F3 bias rates, F4
+  failure-mode cluster confusion, F5 cost-accuracy plane (scorer at
+  the measured 0.030 ms/item), F6 per-stratum accuracy.

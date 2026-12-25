@@ -1,8 +1,7 @@
 # SPEC — Project 09: LLM-Judge Reliability Against Deterministic Ground Truth
 
-**Status:** Stages 0-2 complete (Dec 25, 2026). The only model calls so far
-are the Stage 2 smoke (12 items, parent-released); the campaign (§8 Stage 3+)
-starts only on the parent agent's explicit release.
+**Status:** Stages 0-4 complete (Dec 25, 2026) - see the §10
+completion record. Stage 5 (docs + paper data export) remains.
 **Companions:** TEARDOWN.md (prior-work landscape), README.md (overview).
 **Author:** Linh Truong (TheInnovationTech.com). Affiliation on any paper:
 TheInnovationTech.com / Independent Researcher.
@@ -309,3 +308,32 @@ captioned "Illustrative mock — not results."
   abstention traps: generator-judge 8/32 false successes, the other
   judges 0/32. Stage 4 (independent mismatch check + figures) and
   Stage 5 (docs + paper export) remain.
+
+- Stage 4 (independent mismatch check + figures): Dec 25, 2026 -
+  `llm_judge_reliability.summarize` re-derived every Stage 3 headline
+  metric from the raw judgment JSONL + sealed truth with separately
+  written logic (no imports from the scoring path or the metrics
+  module; an AST unit test enforces the ban) and diffed scores.json
+  cell by cell: **404 cells compared, 0 mismatches** (float tolerance
+  1e-9; the only exclusions are the original scoring pass's own
+  wall-clock fields and prose/path strings). Record:
+  results/campaign/v1/stage4/MISMATCH_CHECK.md + mismatch_check.json.
+  Deterministic cost re-run: project 06's `score_run` +
+  `classify_failure` + runner `summarize`, re-run over the 160 source
+  runs under project 06's own interpreter via
+  `llm_judge_reliability.deterministic_cost` (worker runs in 06's
+  environment), reproduced the saved `scores.success` and failure
+  labels on 160/160 runs; combined median **0.030 ms per item, 0
+  model tokens** (5 repeats after a verification warm-up, Mac M1) -
+  the measured number the RESULTS cost comparison and figure F5 now
+  rest on. Figures F1-F6 rendered by scripts in `figures/` from CSVs
+  in `figures/data/` (built by `figures/build_data.py` from the saved
+  campaign data), house style, PDF + SVG + 300-dpi PNG; each rendered
+  figure was re-inspected before commit (F1 labels sit above the
+  Wilson caps with the chance line annotated in the group gap; F2
+  short axis labels; F4 stacked panels on one shared column axis -
+  its first side-by-side layout crowded the bucket labels and was
+  redrawn; F5 labels kept clear of the right edge; F6 legend clear
+  of the headline, zero recalls labelled). RESULTS.md carries a
+  Stage 4 addendum; the Stage 3 body is unchanged. Stage 5 (docs +
+  paper data export) remains.

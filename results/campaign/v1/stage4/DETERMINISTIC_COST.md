@@ -10,7 +10,7 @@ under project 06's own interpreter on the Mac M1.
 - Runs re-scored: 160
 - Saved `scores.success` reproduced: 160/160
 - Saved failure labels reproduced: 160/160
-- Scoring pass: median 0.0046s (0.029 ms/run)
+- Scoring pass: median 0.0047s (0.029 ms/run)
 - Summarize pass: median 0.0002s (0.001 ms/run)
 - **Combined deterministic cost: 0.030 ms per judged item, 0 model tokens**
 
