@@ -1,7 +1,8 @@
 # SPEC — Project 09: LLM-Judge Reliability Against Deterministic Ground Truth
 
-**Status:** Design stage (light stages). No model runs are authorized by this
-SPEC; the campaign (§8) starts only on the parent agent's explicit release.
+**Status:** Stages 0-2 complete (Dec 25, 2026). The only model calls so far
+are the Stage 2 smoke (12 items, parent-released); the campaign (§8 Stage 3+)
+starts only on the parent agent's explicit release.
 **Companions:** TEARDOWN.md (prior-work landscape), README.md (overview).
 **Author:** Linh Truong (TheInnovationTech.com). Affiliation on any paper:
 TheInnovationTech.com / Independent Researcher.
@@ -259,4 +260,15 @@ captioned "Illustrative mock — not results."
   probe built (160 / 80 pairs x2 / 96 / 40), leak scan clean, manifest in
   `results/items/v1/`; see that directory’s BUILD_REPORT.md for the two
   findings that bear on Stage 2 (all-tie Set B; empty tied-truth verbosity
-  stratum). Stages 2–5: not started; gated per §8.
+  stratum). Stages 3–5: not started; gated per §8.
+- Stage 2 (judge runner): Dec 25, 2026 — Ollama client behind the program's
+  recorded call pattern (stdlib `urllib`; POST /api/chat, temp 0, seed 42,
+  digest via /api/tags); rubrics frozen as v1 in `rubrics/` (pointwise,
+  pairwise, tier); pilot harness writes §5.5 records (public items only;
+  sealed truth never opened). The 12-item smoke ran on parent release,
+  RTX 5080 host only, judge qwen3-vl:8b-instruct (digest in the smoke
+  manifest): 12/12 parsed, 12/12 hand-check faithful; see
+  `results/smoke/v1/SMOKE_REPORT.md`. Smoke interactions with the Stage 1
+  findings are recorded there, not redesigned around: the Set B smoke
+  pair tied in both orders, and the runner has no dependency on the empty
+  tied-truth verbosity stratum (Set P judges under pointwise_v1).
