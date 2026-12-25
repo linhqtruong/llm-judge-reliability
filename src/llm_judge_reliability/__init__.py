@@ -1,9 +1,9 @@
 """LLM-judge reliability study: judges scored against deterministic truth.
 
-Stage 0 scaffold. The metrics module is real and tested; the item
-builders, judge runner, and summarizer arrive in Stages 1, 2, and 4
-(SPEC section 8) and are not stubbed here, so nothing in this package
-pretends to do work it does not do.
+The metrics module and the Stage 1 item builders (items/) are real
+and tested. The judge runner and summarizer arrive in Stages 2 and
+4 (SPEC section 8) and are not stubbed here, so nothing in this
+package pretends to do work it does not do.
 """
 
 from llm_judge_reliability.metrics import (

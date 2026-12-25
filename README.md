@@ -189,7 +189,7 @@ results/                  campaign outputs (local; exported deliberately, SPEC �
 | Stage | Content | State |
 |---|---|---|
 | 0 | Teardown, SPEC, scaffold | **done** (Dec 25, 2026) |
-| 1 | Item builders + blinding tests | next |
+| 1 | Item builders + blinding tests | **done** (Dec 25, 2026) — `results/items/v1/` |
 | 2 | Judge runner + frozen rubrics, 12-item smoke | gated |
 | 3 | Full campaign (all sets × all judges) | gated — parent release, host sequencing vs projects 07/08 |
 | 4 | Summarizer, RESULTS, figures F1–F6 | after 3 |

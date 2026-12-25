@@ -255,4 +255,8 @@ captioned "Illustrative mock — not results."
 - Stage A (teardown): Dec 25, 2026 — TEARDOWN.md.
 - Stage B (this SPEC): Dec 25, 2026.
 - Stage C (scaffold): Dec 25, 2026 — see git log.
-- Stages 1–5: not started; gated per §8.
+- Stage 1 (item builders + blinding tests): Dec 25, 2026 — Sets A/B/C + padding
+  probe built (160 / 80 pairs x2 / 96 / 40), leak scan clean, manifest in
+  `results/items/v1/`; see that directory’s BUILD_REPORT.md for the two
+  findings that bear on Stage 2 (all-tie Set B; empty tied-truth verbosity
+  stratum). Stages 2–5: not started; gated per §8.
